@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tic-Tac-Toe · Two Minds Learning</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Two Minds Learning Tic-Tac-Toe</h1>
+      <p>Two independent Monte-Carlo Q-learning agents start knowing <em>nothing</em>
+         but the rules. Watch them play, fail, and converge toward perfect play —
+         and look inside their heads while they do it.</p>
+    </div>
+    <div class="ep-badge">
+      <span class="ep-num" id="episodes">0</span>
+      <span class="ep-label">games played</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <button id="playBtn" class="btn primary">▶ Start</button>
+    <button id="resetBtn" class="btn">⟲ Reset to zero</button>
+    <div class="seg" id="modeSeg">
+      <button data-mode="watch" class="active">👁 Watch</button>
+      <button data-mode="turbo">⚡ Turbo</button>
+    </div>
+    <label class="slider">
+      <span>Speed</span>
+      <input id="speed" type="range" min="1" max="100" value="35" />
+    </label>
+    <label class="slider">
+      <span>Exploration ε <b id="epsVal">0.30</b></span>
+      <input id="eps" type="range" min="0" max="100" value="30" />
+    </label>
+    <label class="check">
+      <input id="epsAuto" type="checkbox" checked />
+      <span>auto-decay ε</span>
+    </label>
+  </section>
+
+  <main class="grid">
+    <section class="panel board-panel">
+      <div class="panel-head">
+        <h2>Live game</h2>
+        <span class="mover" id="moverTag">—</span>
+      </div>
+      <div class="board" id="board"></div>
+      <p class="hint">
+        Each cell shows the mover's <b>Q-value</b> for playing there — its learned
+        estimate of how good that move is. <span class="sw good"></span> high /
+        confident win, <span class="sw bad"></span> low / likely loss,
+        <span class="sw zero"></span> never tried (zero knowledge).
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Inside the models</h2></div>
+      <div class="agents">
+        <div class="agent-card x">
+          <div class="agent-title"><span class="dot">X</span> Agent X</div>
+          <div class="stat"><label>states known</label><b id="xStates">0</b></div>
+          <div class="stat"><label>mean |Q| (knowledge)</label><b id="xMeanQ">0.000</b></div>
+          <div class="stat"><label>learning signal |ΔQ|</label><b id="xUpd">0.0000</b></div>
+          <div class="bar"><i id="xUpdBar"></i></div>
+        </div>
+        <div class="agent-card o">
+          <div class="agent-title"><span class="dot">O</span> Agent O</div>
+          <div class="stat"><label>states known</label><b id="oStates">0</b></div>
+          <div class="stat"><label>mean |Q| (knowledge)</label><b id="oMeanQ">0.000</b></div>
+          <div class="stat"><label>learning signal |ΔQ|</label><b id="oUpd">0.0000</b></div>
+          <div class="bar"><i id="oUpdBar"></i></div>
+        </div>
+      </div>
+      <div class="outcomes">
+        <div class="oc x"><b id="xWins">0%</b><label>X wins</label></div>
+        <div class="oc draw"><b id="draws">0%</b><label>draws</label></div>
+        <div class="oc o"><b id="oWins">0%</b><label>O wins</label></div>
+      </div>
+      <p class="hint">Rolling over the last 500 games. As both agents sharpen,
+        wins vanish and <b>draws → 100%</b>: the signature of two optimal players.</p>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-head"><h2>Outcome mix over time</h2></div>
+      <canvas id="cOutcome" class="chart"></canvas>
+      <div class="legend">
+        <span><i class="k x"></i>X wins</span>
+        <span><i class="k draw"></i>draws</span>
+        <span><i class="k o"></i>O wins</span>
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-head"><h2>Learning signal &nbsp;<small>avg |ΔQ| per update</small></h2></div>
+      <canvas id="cLearn" class="chart"></canvas>
+      <p class="hint">Big early (surprises everywhere), shrinking as beliefs settle.</p>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-head"><h2>States discovered</h2></div>
+      <canvas id="cStates" class="chart"></canvas>
+      <p class="hint">Unique board positions each agent has formed an opinion about.</p>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-head"><h2>Exploration ε decay</h2></div>
+      <canvas id="cEps" class="chart"></canvas>
+      <p class="hint">High ε = try random moves (explore). Low ε = trust what you know.</p>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
